@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'">
+  <title>番茄钟</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- 模式切换标签 -->
+    <div class="mode-tabs">
+      <button class="mode-tab active" data-mode="focus">专注</button>
+      <button class="mode-tab" data-mode="shortBreak">短休息</button>
+      <button class="mode-tab" data-mode="longBreak">长休息</button>
+    </div>
+
+    <!-- 计时器显示 -->
+    <div class="timer-container">
+      <div class="timer-circle">
+        <span id="timer-display">25:00</span>
+      </div>
+    </div>
+
+    <!-- 番茄计数 -->
+    <div class="pomodoro-count">
+      <span id="pomodoro-display">🍅 × 0</span>
+    </div>
+
+    <!-- 控制按钮 -->
+    <div class="controls">
+      <button id="start-btn" class="btn btn-primary">开始</button>
+      <button id="reset-btn" class="btn btn-secondary">重置</button>
+    </div>
+
+    <!-- 进度指示条 -->
+    <div class="progress-container">
+      <div class="progress-bar">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+      <div class="progress-label">今日进度: <span id="progress-text">0/4</span></div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

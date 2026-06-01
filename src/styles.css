@@ -1,0 +1,180 @@
+/* 全局样式重置 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #F8F8F8;  /* 浅色背景 */
+  color: #333333; /* 深色文字 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  user-select: none;
+}
+
+.container {
+  width: 100%;
+  max-width: 320px;
+  padding: 24px;
+  text-align: center;
+}
+
+/* 模式切换标签 */
+.mode-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.mode-tab {
+  background: none;
+  border: none;
+  color: #888888;  /* 浅色主题下的次要文字 */
+  font-size: 14px;
+  padding: 8px 16px;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.mode-tab:hover {
+  color: #333333;  /* hover 时变深 */
+}
+
+.mode-tab.active {
+  color: #333333;  /* 选中态 */
+}
+
+.mode-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 2px;
+  background-color: var(--mode-color, #E74C3C);
+  border-radius: 1px;
+}
+
+/* 计时器容器 */
+.timer-container {
+  margin-bottom: 24px;
+}
+
+.timer-circle {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: #FFFFFF;  /* 白色圆盘 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+  border: 3px solid var(--mode-color, #E74C3C);
+  transition: border-color 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);  /* 淡淡的阴影 */
+}
+
+#timer-display {
+  font-size: 72px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #333333;  /* 深色数字 */
+}
+
+/* 番茄计数 */
+.pomodoro-count {
+  margin-bottom: 24px;
+  font-size: 18px;
+  color: #888888;  /* 灰色文字 */
+}
+
+/* 控制按钮 */
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.btn {
+  padding: 12px 32px;
+  font-size: 16px;
+  font-weight: 500;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background-color: var(--mode-color, #E74C3C);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.1);
+}
+
+.btn-primary:active {
+  filter: brightness(0.9);
+}
+
+.btn-secondary {
+  background-color: #E8E8E8;  /* 浅灰色按钮 */
+  color: #333333;
+}
+
+.btn-secondary:hover {
+  background-color: #DDDDDD;
+}
+
+.btn-secondary:active {
+  background-color: #CCCCCC;
+}
+
+/* 进度指示条 */
+.progress-container {
+  margin-top: 16px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 6px;
+  background-color: #E8E8E8;  /* 浅灰底色 */
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background-color: var(--mode-color, #E74C3C);
+  border-radius: 4px;
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.progress-label {
+  font-size: 12px;
+  color: #888888;  /* 灰色文字 */
+}
+
+/* 模式颜色变量 */
+body.focus-mode {
+  --mode-color: #E74C3C;  /* 红色 - 专注 */
+}
+
+body.shortBreak-mode {
+  --mode-color: #27AE60;  /* 绿色 - 短休息 */
+}
+
+body.longBreak-mode {
+  --mode-color: #3498DB;  /* 蓝色 - 长休息 */
+}
