@@ -3,6 +3,7 @@ const path = require('path');
 const fs = require('fs');
 const Store = require('electron-store');
 
+//sdfdfdfasdfasd
 // 避免重复启动导致缓存目录被占用
 if (!app.requestSingleInstanceLock()) {
   app.quit();
